@@ -40,8 +40,12 @@
       set ruler
       set undolevels=1000
       set backspace=indent,eol,start
-      set background=dark
-      colorscheme flexoki_dark
+      " Follow macOS appearance like Ghostty does; dark elsewhere
+      if has('mac') && system('defaults read -g AppleInterfaceStyle 2>/dev/null') !~ 'Dark'
+        colorscheme flexoki_light
+      else
+        colorscheme flexoki_dark
+      endif
     '';
   };
 }
