@@ -14,6 +14,7 @@
       commonPackages = [
         vscode-extensions.vscodevim.vim
         pi-coding-agent
+        agent-browser
 
         wget
         curl

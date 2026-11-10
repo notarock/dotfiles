@@ -78,6 +78,8 @@ in
     source = ./claude/herdr-config.toml;
   };
 
+  home.file.".claude/skills/agent-browser".source = "${pkgs.agent-browser}/skills/agent-browser";
+
   home.file.".claude/statusline.sh" = {
     source = ./claude/statusline.sh;
     executable = true;
