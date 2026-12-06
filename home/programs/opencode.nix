@@ -110,7 +110,8 @@
     minDuration = 10;
   };
 
-  xdg.configFile."opencode/skills/agent-browser".source = "${pkgs.agent-browser}/skills/agent-browser";
+  xdg.configFile."opencode/skills/agent-browser".source =
+    "${pkgs.agent-browser}/skills/agent-browser";
 
   home.activation.backupUnmanagedOpenCodeConfig = lib.hm.dag.entryBefore [ "checkLinkTargets" ] ''
     path="$HOME/.config/opencode/opencode.json"
