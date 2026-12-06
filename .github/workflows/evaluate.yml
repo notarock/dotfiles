@@ -8,7 +8,7 @@ jobs:
   lint:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: cachix/install-nix-action@v31
       - name: Check formatting and count lint findings
         run: |
@@ -40,7 +40,7 @@ jobs:
   darwin:
     runs-on: macos-15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: cachix/install-nix-action@v31
       - run: nix eval --no-write-lock-file --raw .#darwinConfigurations.Hectasio.system.drvPath
       - run: nix eval --no-write-lock-file --raw .#darwinConfigurations.coneorange.system.drvPath
