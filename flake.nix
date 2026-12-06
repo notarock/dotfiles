@@ -160,10 +160,11 @@
           system,
           username,
           email,
+          isWork,
         }:
         darwin.lib.darwinSystem {
           inherit system;
-          specialArgs = { inherit inputs; };
+          specialArgs = { inherit inputs isWork; };
           modules = [
             ./darwin.nix
             home-manager.darwinModules.home-manager
@@ -214,6 +215,7 @@
           username = "roch";
           email = workEmail; # If you email me here I *will* ignore you.
           system = "aarch64-darwin";
+          isWork = true;
         };
 
         Hectasio = mkDarwinConfiguration {
@@ -222,6 +224,7 @@
           username = "notarock";
           email = personalEmail; # If you email me here I *will* ignore you.
           system = "aarch64-darwin";
+          isWork = false;
         };
 
         hectasio = self.darwinConfigurations.Hectasio;

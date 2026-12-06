@@ -2,6 +2,7 @@
   config,
   pkgs,
   lib,
+  isWork,
   ...
 }:
 
@@ -127,8 +128,6 @@ in
       "terminal-notifier"
       "yq"
       "asdf"
-      "auth0/auth0-cli/auth0"
-      "cloudflared"
       "doctl"
       "glab"
       "libnghttp3"
@@ -139,17 +138,21 @@ in
       "opencode"
       "pnpm"
       "portaudio"
-      "schpet/tap/linear"
       "uv"
       "watch"
       "watchman"
+    ]
+    ++ lib.optionals isWork [
+      "auth0/auth0-cli/auth0"
+      "cloudflared"
+      "schpet/tap/linear"
     ];
     onActivation = {
-      cleanup = "check";
+      cleanup = "none";
       autoUpdate = false;
       upgrade = false;
     };
-    taps = [
+    taps = lib.optionals isWork [
       "auth0/auth0-cli"
       "schpet/tap"
     ];
@@ -181,12 +184,15 @@ in
       "yubico-authenticator"
       "ghostty"
       "lm-studio"
-      "android-studio"
       "claude"
-      "dbeaver-community"
       "docker-desktop"
-      "notion"
       "zulu@17"
+    ]
+    ++ lib.optionals isWork [
+      "android-studio"
+      "dbeaver-community"
+      "linear"
+      "notion"
     ];
   };
 
