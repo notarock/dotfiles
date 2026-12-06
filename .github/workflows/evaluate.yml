@@ -1,0 +1,14 @@
+name: Evaluate Nix configurations
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  darwin:
+    runs-on: macos-15-arm
+    steps:
+      - uses: actions/checkout@v4
+      - uses: cachix/install-nix-action@v31
+      - run: nix eval --no-write-lock-file --raw .#darwinConfigurations.Hectasio.system.drvPath
+      - run: nix eval --no-write-lock-file --raw .#darwinConfigurations.coneorange.system.drvPath
