@@ -1,7 +1,5 @@
 {
-  nixosConfig,
   config,
-  osConfig,
   lib,
   pkgs,
   ...

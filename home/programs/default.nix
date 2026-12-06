@@ -1,9 +1,5 @@
 {
-  confi,
-  lib,
   pkgs,
-  inputs,
-  osConfig,
   ...
 }:
 
