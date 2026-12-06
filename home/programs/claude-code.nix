@@ -32,6 +32,18 @@ let
         "@google-cloud/gcloud-mcp"
       ];
     };
+    gitlab = {
+      type = "http";
+      url = "https://gitlab.com/api/v4/mcp";
+    };
+    github = {
+      command = pkgs.writeShellScript "github-mcp" ''
+        GITHUB_PERSONAL_ACCESS_TOKEN="$(${lib.getExe pkgs.gh} auth token)" || exit
+        export GITHUB_PERSONAL_ACCESS_TOKEN
+        exec ${lib.getExe pkgs.github-mcp-server} stdio
+      '';
+      args = [ ];
+    };
     grafana = {
       type = "stdio";
       command = "mcp-grafana";

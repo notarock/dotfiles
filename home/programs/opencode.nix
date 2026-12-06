@@ -27,6 +27,22 @@
         ];
       };
 
+      mcp.gitlab = {
+        type = "remote";
+        url = "https://gitlab.com/api/v4/mcp";
+      };
+
+      mcp.github = {
+        type = "local";
+        command = [
+          (pkgs.writeShellScript "github-mcp" ''
+            GITHUB_PERSONAL_ACCESS_TOKEN="$(${lib.getExe pkgs.gh} auth token)" || exit
+            export GITHUB_PERSONAL_ACCESS_TOKEN
+            exec ${lib.getExe pkgs.github-mcp-server} stdio
+          '')
+        ];
+      };
+
       mcp.playwright = {
         type = "local";
         command = [
