@@ -6,11 +6,7 @@
   ...
 }:
 
-let
-  inherit (lib) mkIf mkMerge optional;
-  inherit (pkgs.stdenv.hostPlatform) isDarwin isLinux;
-in
-(builtins.trace "Base system imports was set to Nixos" {
+builtins.trace "Base system imports was set to Nixos" {
 
   boot.binfmt.emulatedSystems = [ "aarch64-linux" ];
 
@@ -169,4 +165,4 @@ in
     package = config.boot.kernelPackages.nvidiaPackages.stable;
   };
 
-})
+}

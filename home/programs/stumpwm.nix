@@ -6,9 +6,9 @@
 }:
 
 let
-  inherit (pkgs.stdenv.hostPlatform) isDarwin isLinux;
+  inherit (pkgs.stdenv.hostPlatform) isLinux;
 in
-(lib.mkIf isLinux {
+lib.mkIf isLinux {
   xdg.configFile."stumpwm" = {
     source = ./stumpwm;
     recursive = true;
@@ -46,4 +46,4 @@ in
       ;; End of file
     '';
   };
-})
+}

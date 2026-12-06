@@ -6,7 +6,6 @@
 }:
 
 let
-  layoutFolder = "/etc/nixos/notarock/extras/hlwm-layouts";
   gapWidth = "10";
   tags = [
     "1"
@@ -21,7 +20,7 @@ let
   ];
   inherit (pkgs.stdenv.hostPlatform) isLinux;
 in
-(lib.mkIf isLinux {
+lib.mkIf isLinux {
 
   #########################################################################
   #   _   _           _         _   _        __ _                        #
@@ -566,4 +565,4 @@ in
           [ $exists = true ] && hide || show
     '';
   };
-})
+}

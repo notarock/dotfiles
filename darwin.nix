@@ -8,11 +8,7 @@
 
 # defaults write com.microsoft.VSCode ApplePressAndHoldEnabled -bool false
 
-let
-  inherit (pkgs.stdenv.hostPlatform) isDarwin isLinux;
-
-in
-(builtins.trace "Base system imports was set to Darwin" {
+builtins.trace "Base system imports was set to Darwin" {
 
   nix.nixPath = [ "nixpkgs=${pkgs.path}" ];
 
@@ -196,4 +192,4 @@ in
     ];
   };
 
-})
+}
