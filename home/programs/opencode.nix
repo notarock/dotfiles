@@ -27,6 +27,21 @@
         ];
       };
 
+      mcp.playwright = {
+        type = "local";
+        command = [
+          "${pkgs.nodejs_22}/bin/npx"
+          "-y"
+          "@playwright/mcp@latest"
+        ]
+        ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [
+          "--executable-path"
+          (lib.getExe pkgs.chromium)
+        ];
+        enabled = true;
+        timeout = 30000;
+      };
+
       agent = {
         plan = {
           model = "openai/gpt-6-astra";
