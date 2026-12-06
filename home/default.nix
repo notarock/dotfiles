@@ -7,7 +7,7 @@
 }:
 
 let
-  inherit (pkgs.stdenv.hostPlatform) isDarwin isLinux;
+  inherit (pkgs.stdenv.hostPlatform) isLinux;
 in
 {
   imports = [
@@ -18,7 +18,7 @@ in
     ./xdg.nix
   ];
 
-  targets.genericLinux = (lib.mkIf (isLinux) { enable = true; });
+  targets.genericLinux = lib.mkIf isLinux { enable = true; };
 
   xdg = {
     enable = true;

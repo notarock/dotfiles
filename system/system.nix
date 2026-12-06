@@ -5,12 +5,6 @@
   ...
 }:
 
-let
-  # unstableTarball = fetchTarball
-  #   "https://github.com/NixOS/nixpkgs/archive/nixos-unstable.tar.gz";
-  # masterTarball =
-  #   fetchTarball "https://github.com/NixOS/nixpkgs/archive/master.tar.gz";
-in
 {
   #nixpkgs.config = {
   #  allowUnfree = true;

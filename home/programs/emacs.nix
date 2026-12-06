@@ -10,8 +10,7 @@
 let
   DOOMLOCALDIR = "${config.xdg.dataHome}/doom";
   DOOMDIR = "${config.xdg.configHome}/doom";
-  EMACSDIR = "${config.xdg.configHome}/emacs";
-  inherit (pkgs.stdenv.hostPlatform) isDarwin isLinux;
+  inherit (pkgs.stdenv.hostPlatform) isLinux;
 in
 {
   home.packages =

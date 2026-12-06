@@ -7,7 +7,7 @@
 }:
 
 let
-  inherit (pkgs.stdenv.hostPlatform) isDarwin isLinux;
+  inherit (pkgs.stdenv.hostPlatform) isLinux;
   flexokiGtk = pkgs.stdenvNoCC.mkDerivation {
     pname = "flexoki-gtk";
     version = "2026-03-07";

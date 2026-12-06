@@ -65,7 +65,7 @@
         inherit system;
         config.allowUnfree = true;
         overlays = [
-          (final: prev: {
+          (_: prev: {
             # See: https://www.etsmtl.ca/en/studies/ChemiNot
             # Stolen from berbiche :trollface:
             cheminot-ets = prev.makeDesktopItem {
