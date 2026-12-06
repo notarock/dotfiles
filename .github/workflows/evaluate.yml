@@ -5,12 +5,37 @@ on:
     branches: [main]
 
 jobs:
-  format:
+  lint:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: cachix/install-nix-action@v31
-      - run: nix fmt -- --ci
+      - name: Check formatting and count lint findings
+        run: |
+          set +e
+          format_output=$(nix fmt -- --ci 2>&1)
+          format_status=$?
+          set -e
+          echo "$format_output"
+
+          if [[ $format_output =~ \(([0-9]+)\ changed\) ]]; then
+            format_count=${BASH_REMATCH[1]}
+          else
+            format_count=error
+          fi
+          statix_count=$(nix shell --inputs-from . nixpkgs#statix --command statix check . -o errfmt | wc -l | tr -d ' ' || test $? -eq 1)
+          deadnix_count=$(nix shell --inputs-from . nixpkgs#deadnix --command deadnix --output-format json . | python3 -c 'import json,sys; print(sum(len(json.loads(line)["results"]) for line in sys.stdin))')
+
+          {
+            echo '## Nix checks'
+            echo '| Tool | Findings |'
+            echo '| --- | ---: |'
+            echo "| Nixfmt | $format_count |"
+            echo "| Statix | $statix_count |"
+            echo "| Deadnix | $deadnix_count |"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+          exit "$format_status"
 
   darwin:
     runs-on: macos-15
