@@ -10,14 +10,19 @@ builtins.trace "Base system imports was set to Nixos" {
 
   boot.binfmt.emulatedSystems = [ "aarch64-linux" ];
 
-  services.xserver.desktopManager.wallpaper.mode = "tile";
+  services = {
+    xserver.desktopManager.wallpaper.mode = "tile";
+    sshd.enable = true;
+    # Minimal configuration for NFS support with Vagrant.
+    nfs.server.enable = true;
+    # Load nvidia driver for Xorg and Wayland
+    xserver.videoDrivers = [ "nvidia" ];
+  };
 
   home-manager = {
     useUserPackages = true;
     useGlobalPkgs = true;
   };
-
-  services.sshd.enable = true;
 
   # Sops config
   #    sops.defaultSopsFile = ./secrets/notarock.yaml;
@@ -86,8 +91,6 @@ builtins.trace "Base system imports was set to Nixos" {
   #     "$(echo ${pkgs.librsvg.out}/lib/gdk-pixbuf-2.0/*/loaders.cache)";
   # };
 
-  # Minimal configuration for NFS support with Vagrant.
-  services.nfs.server.enable = true;
   networking.firewall.extraCommands = ''
     ip46tables -I INPUT 1 -i vboxnet+ -p tcp -m tcp --dport 2049 -j ACCEPT
   '';
@@ -129,9 +132,6 @@ builtins.trace "Base system imports was set to Nixos" {
     enable = true;
     driSupport32Bit = true;
   };
-
-  # Load nvidia driver for Xorg and Wayland
-  services.xserver.videoDrivers = [ "nvidia" ];
 
   hardware.nvidia = {
 

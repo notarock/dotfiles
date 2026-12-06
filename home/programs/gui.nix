@@ -27,21 +27,29 @@ in
 
   gtk = {
     enable = true;
-    iconTheme.package = pkgs.numix-icon-theme-square;
-    iconTheme.name = "Numix-Square";
-    font.name = "IBM Plex Sans Text";
-    font.package = pkgs.ibm-plex;
-    font.size = 11;
-    theme.package = flexokiGtk;
-    theme.name = "flexoki";
+    iconTheme = {
+      package = pkgs.numix-icon-theme-square;
+      name = "Numix-Square";
+    };
+    font = {
+      name = "IBM Plex Sans Text";
+      package = pkgs.ibm-plex;
+      size = 11;
+    };
+    theme = {
+      package = flexokiGtk;
+      name = "flexoki";
+    };
   };
 
   fonts.fontconfig.enable = true;
 
   home = {
-    pointerCursor.x11.enable = true;
-    pointerCursor.package = pkgs.bibata-cursors;
-    pointerCursor.name = "Bibata_Oil";
-    pointerCursor.size = 48;
+    pointerCursor = {
+      x11.enable = true;
+      package = pkgs.bibata-cursors;
+      name = "Bibata_Oil";
+      size = 48;
+    };
   };
 })

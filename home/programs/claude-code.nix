@@ -63,37 +63,41 @@ let
   managedSettings = builtins.fromJSON (builtins.readFile ./claude/settings.json);
 in
 {
-  home.activation.claudeCodeSettings = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-    path="$HOME/.claude/settings.json"
-    [ -f "$path" ] || echo '{}' > "$path"
-    desired=${lib.escapeShellArg (builtins.toJSON managedSettings)}
-    tmp="$(mktemp)"
-    ${pkgs.jq}/bin/jq --argjson desired "$desired" '. * $desired' "$path" > "$tmp"
-    mv "$tmp" "$path"
-  '';
+  home = {
+    activation.claudeCodeSettings = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+      path="$HOME/.claude/settings.json"
+      [ -f "$path" ] || echo '{}' > "$path"
+      desired=${lib.escapeShellArg (builtins.toJSON managedSettings)}
+      tmp="$(mktemp)"
+      ${pkgs.jq}/bin/jq --argjson desired "$desired" '. * $desired' "$path" > "$tmp"
+      mv "$tmp" "$path"
+    '';
 
-  home.activation.claudeCodeMcpServers = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-    claudeJson="$HOME/.claude.json"
-    [ -f "$claudeJson" ] || echo '{}' > "$claudeJson"
-    desired=${lib.escapeShellArg (builtins.toJSON mcpServers)}
-    tmp="$(mktemp)"
-    ${pkgs.jq}/bin/jq \
-      --argjson desired "$desired" \
-      '.mcpServers = ((.mcpServers // {}) as $cur
-        | ($desired | to_entries | map(select(.key as $k | ($cur | has($k)) | not)) | from_entries) as $missing
-        | $cur + $missing)' \
-      "$claudeJson" > "$tmp"
-    mv "$tmp" "$claudeJson"
-  '';
+    activation.claudeCodeMcpServers = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+      claudeJson="$HOME/.claude.json"
+      [ -f "$claudeJson" ] || echo '{}' > "$claudeJson"
+      desired=${lib.escapeShellArg (builtins.toJSON mcpServers)}
+      tmp="$(mktemp)"
+      ${pkgs.jq}/bin/jq \
+        --argjson desired "$desired" \
+        '.mcpServers = ((.mcpServers // {}) as $cur
+          | ($desired | to_entries | map(select(.key as $k | ($cur | has($k)) | not)) | from_entries) as $missing
+          | $cur + $missing)' \
+        "$claudeJson" > "$tmp"
+      mv "$tmp" "$claudeJson"
+    '';
 
-  home.file.".config/herdr/config.toml" = lib.mkIf isDarwin {
-    source = ./claude/herdr-config.toml;
-  };
+    file = {
+      ".config/herdr/config.toml" = lib.mkIf isDarwin {
+        source = ./claude/herdr-config.toml;
+      };
 
-  home.file.".claude/skills/agent-browser".source = "${pkgs.agent-browser}/skills/agent-browser";
+      ".claude/skills/agent-browser".source = "${pkgs.agent-browser}/skills/agent-browser";
 
-  home.file.".claude/statusline.sh" = {
-    source = ./claude/statusline.sh;
-    executable = true;
+      ".claude/statusline.sh" = {
+        source = ./claude/statusline.sh;
+        executable = true;
+      };
+    };
   };
 }

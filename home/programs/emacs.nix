@@ -13,81 +13,85 @@ let
   inherit (pkgs.stdenv.hostPlatform) isLinux;
 in
 {
-  home.packages =
-    with pkgs;
-    [
-      nixfmt
+  home = {
+    packages =
+      with pkgs;
+      [
+        nixfmt
 
-      shellcheck
-      shfmt
+        shellcheck
+        shfmt
 
-      yaml-language-server
-      editorconfig-checker
-      editorconfig-core-c
+        yaml-language-server
+        editorconfig-checker
+        editorconfig-core-c
 
-      gopls
-      gomodifytags
-      gotests
-      gore
+        gopls
+        gomodifytags
+        gotests
+        gore
 
-      nodejs_22
+        nodejs_22
 
-      python3
-      terraform
+        python3
+        terraform
 
-      rustc
-      cargo
-      html-tidy
-      stylelint
-      js-beautify
+        rustc
+        cargo
+        html-tidy
+        stylelint
+        js-beautify
 
-      terraform-ls
+        terraform-ls
 
-      (pkgs.makeDesktopItem {
-        name = "Emacs";
-        exec = "emacs";
-        comment = "Editor";
-        desktopName = "Emacs";
-        genericName = "Editor";
-      })
-    ]
-    ++ (lib.optionals isLinux [
-      haskellPackages.haskell-language-server
-      haskellPackages.hoogle
-      haskellPackages.cabal-install
-    ]);
+        (pkgs.makeDesktopItem {
+          name = "Emacs";
+          exec = "emacs";
+          comment = "Editor";
+          desktopName = "Emacs";
+          genericName = "Editor";
+        })
+      ]
+      ++ (lib.optionals isLinux [
+        haskellPackages.haskell-language-server
+        haskellPackages.hoogle
+        haskellPackages.cabal-install
+      ]);
+
+    sessionVariables = { inherit DOOMLOCALDIR DOOMDIR; };
+    sessionPath = [ "${config.xdg.configHome}/emacs/bin" ];
+  };
 
   programs.emacs = lib.mkIf isLinux {
     enable = true;
     package = pkgs.emacs30-pgtk;
   };
 
-  home.sessionVariables = { inherit DOOMLOCALDIR DOOMDIR; };
   systemd.user.sessionVariables = { inherit DOOMLOCALDIR DOOMDIR; };
 
-  xdg.configFile."emacs" = {
-    source = pkgs.applyPatches {
-      name = "doom-emacs-source";
-      src = inputs.doom-emacs;
+  xdg.configFile = {
+    "emacs" = {
+      source = pkgs.applyPatches {
+        name = "doom-emacs-source";
+        src = inputs.doom-emacs;
+      };
+      recursive = true;
     };
-    recursive = true;
+
+    "doom" = {
+      recursive = true;
+      source = ../configs/doom.d;
+      force = true;
+    };
+
+    "doom/extra.el".text = ''
+      (setq wakatime-cli-path "${pkgs.wakatime-cli}/bin/wakatime-cli")
+
+      (let ((font-family "Essential PragmataPro"))
+        (setq doom-variable-pitch-font (font-spec :family "IBM Plex Sans Condensed")
+              doom-font (font-spec :family font-family :size 14)
+              doom-big-font (font-spec :family font-family :size 24)))
+    '';
   };
-
-  home.sessionPath = [ "${config.xdg.configHome}/emacs/bin" ];
-
-  xdg.configFile."doom" = {
-    recursive = true;
-    source = ../configs/doom.d;
-    force = true;
-  };
-
-  xdg.configFile."doom/extra.el".text = ''
-    (setq wakatime-cli-path "${pkgs.wakatime-cli}/bin/wakatime-cli")
-
-    (let ((font-family "Essential PragmataPro"))
-      (setq doom-variable-pitch-font (font-spec :family "IBM Plex Sans Condensed")
-            doom-font (font-spec :family font-family :size 14)
-            doom-big-font (font-spec :family font-family :size 24)))
-  '';
 
 }

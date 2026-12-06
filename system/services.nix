@@ -15,10 +15,12 @@ with lib;
       enable = true;
       displayManager.gdm.enable = true;
       desktopManager.gnome.enable = true;
-      windowManager.herbstluftwm.enable = true;
-      windowManager.xmonad.enable = true;
-      windowManager.stumpwm.enable = false;
-      windowManager.ratpoison.enable = false;
+      windowManager = {
+        herbstluftwm.enable = true;
+        xmonad.enable = true;
+        stumpwm.enable = false;
+        ratpoison.enable = false;
+      };
       # windowManager.stumpwm-wrapper.enable = false;
       # dpi = config.my.dpi;
     };

@@ -17,10 +17,6 @@
 
   nix.settings.auto-optimise-store = true;
 
-  boot.loader.systemd-boot.enable = true;
-  boot.loader.efi.canTouchEfiVariables = true;
-  boot.tmp.cleanOnBoot = true;
-
   networking.networkmanager.enable = true;
   hardware.bluetooth.enable = true;
 
@@ -43,15 +39,17 @@
   system.autoUpgrade.allowReboot = true;
 
   boot = {
+    loader.systemd-boot.enable = true;
+    loader.efi.canTouchEfiVariables = true;
+    tmp.cleanOnBoot = true;
     plymouth.enable = false;
     supportedFilesystems = [ "ntfs" ];
     # Keychron k8 fn keys stuff
     extraModprobeConfig = ''
       options hid_apple fnmode=0
     '';
+    kernelPackages = pkgs.linuxPackages_latest;
   };
-
-  boot.kernelPackages = pkgs.linuxPackages_latest;
 
   virtualisation = {
     libvirtd.enable = false;

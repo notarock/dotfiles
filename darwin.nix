@@ -38,14 +38,16 @@ builtins.trace "Base system imports was set to Darwin" {
     EDITOR = "vim";
   };
 
-  programs.zsh.enable = true;
-  programs.zsh.loginShellInit = ''
-    eval "$(/opt/homebrew/bin/brew shellenv)"
-  '';
+  programs = {
+    zsh.enable = true;
+    zsh.loginShellInit = ''
+      eval "$(/opt/homebrew/bin/brew shellenv)"
+    '';
 
-  programs.gnupg.agent = {
-    enable = true;
-    enableSSHSupport = true;
+    gnupg.agent = {
+      enable = true;
+      enableSSHSupport = true;
+    };
   };
 
   nix = {
@@ -73,37 +75,45 @@ builtins.trace "Base system imports was set to Darwin" {
 
   # Used for backwards compatibility, please read the changelog before changing.
   # $ darwin-rebuild changelog
-  system.stateVersion = 5;
+  system = {
+    stateVersion = 5;
 
-  # Set the primary user for user-specific options (can be overridden per-host in flake.nix)
+    # Set the primary user for user-specific options (can be overridden per-host in flake.nix)
 
-  system.keyboard.enableKeyMapping = true;
+    keyboard.enableKeyMapping = true;
 
-  system.defaults.NSGlobalDomain."com.apple.keyboard.fnState" = true;
+    defaults = {
+      NSGlobalDomain = {
+        "com.apple.keyboard.fnState" = true;
 
-  system.defaults.NSGlobalDomain.NSDocumentSaveNewDocumentsToCloud = false;
+        NSDocumentSaveNewDocumentsToCloud = false;
 
-  system.defaults.NSGlobalDomain.NSNavPanelExpandedStateForSaveMode = true;
-  system.defaults.NSGlobalDomain.NSNavPanelExpandedStateForSaveMode2 = true;
+        NSNavPanelExpandedStateForSaveMode = true;
+        NSNavPanelExpandedStateForSaveMode2 = true;
 
-  system.defaults.dock.wvous-tr-corner = 12; # Top left -> Notification Center
-  system.defaults.dock.wvous-tl-corner = 11; # Top Right -> Launchpad
+        AppleInterfaceStyleSwitchesAutomatically = true; # Light / Dark modes
 
-  system.defaults.NSGlobalDomain.AppleInterfaceStyleSwitchesAutomatically = true; # Light / Dark modes
+        AppleShowAllExtensions = true;
+      };
 
-  system.defaults.NSGlobalDomain.AppleShowAllExtensions = true;
-  system.defaults.finder = {
-    ShowStatusBar = true;
-    _FXShowPosixPathInTitle = true;
-    ShowPathbar = true;
-    FXPreferredViewStyle = "Nlsv";
-    AppleShowAllExtensions = true;
+      dock = {
+        wvous-tr-corner = 12; # Top left -> Notification Center
+        wvous-tl-corner = 11; # Top Right -> Launchpad
+        show-recents = false;
+      };
+
+      finder = {
+        ShowStatusBar = true;
+        _FXShowPosixPathInTitle = true;
+        ShowPathbar = true;
+        FXPreferredViewStyle = "Nlsv";
+        AppleShowAllExtensions = true;
+      };
+
+      ".GlobalPreferences"."com.apple.sound.beep.sound" = "/System/Library/Sounds/Frog.aiff";
+
+    };
   };
-
-  system.defaults.".GlobalPreferences"."com.apple.sound.beep.sound" =
-    "/System/Library/Sounds/Frog.aiff";
-
-  system.defaults.dock.show-recents = false;
   services.skhd.enable = false;
 
   # Homebrew integration

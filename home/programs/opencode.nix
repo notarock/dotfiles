@@ -16,46 +16,48 @@
         "opencode-wakatime@1.3.9"
       ];
 
-      # Read-only by design: gcloud-mcp refuses mutating gcloud commands and
-      # uses whatever the local gcloud CLI is authenticated for.
-      mcp.gcloud = {
-        type = "local";
-        command = [
-          "npx"
-          "-y"
-          "@google-cloud/gcloud-mcp"
-        ];
-      };
+      mcp = {
+        # Read-only by design: gcloud-mcp refuses mutating gcloud commands and
+        # uses whatever the local gcloud CLI is authenticated for.
+        gcloud = {
+          type = "local";
+          command = [
+            "npx"
+            "-y"
+            "@google-cloud/gcloud-mcp"
+          ];
+        };
 
-      mcp.gitlab = {
-        type = "remote";
-        url = "https://gitlab.com/api/v4/mcp";
-      };
+        gitlab = {
+          type = "remote";
+          url = "https://gitlab.com/api/v4/mcp";
+        };
 
-      mcp.github = {
-        type = "local";
-        command = [
-          (pkgs.writeShellScript "github-mcp" ''
-            GITHUB_PERSONAL_ACCESS_TOKEN="$(${lib.getExe pkgs.gh} auth token)" || exit
-            export GITHUB_PERSONAL_ACCESS_TOKEN
-            exec ${lib.getExe pkgs.github-mcp-server} stdio
-          '')
-        ];
-      };
+        github = {
+          type = "local";
+          command = [
+            (pkgs.writeShellScript "github-mcp" ''
+              GITHUB_PERSONAL_ACCESS_TOKEN="$(${lib.getExe pkgs.gh} auth token)" || exit
+              export GITHUB_PERSONAL_ACCESS_TOKEN
+              exec ${lib.getExe pkgs.github-mcp-server} stdio
+            '')
+          ];
+        };
 
-      mcp.playwright = {
-        type = "local";
-        command = [
-          "${pkgs.nodejs_22}/bin/npx"
-          "-y"
-          "@playwright/mcp@latest"
-        ]
-        ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [
-          "--executable-path"
-          (lib.getExe pkgs.chromium)
-        ];
-        enabled = true;
-        timeout = 30000;
+        playwright = {
+          type = "local";
+          command = [
+            "${pkgs.nodejs_22}/bin/npx"
+            "-y"
+            "@playwright/mcp@latest"
+          ]
+          ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [
+            "--executable-path"
+            (lib.getExe pkgs.chromium)
+          ];
+          enabled = true;
+          timeout = 30000;
+        };
       };
 
       agent = {
