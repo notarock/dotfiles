@@ -44,7 +44,7 @@
       system = "x86_64-linux";
       nixpkgsPatched =
         let
-          originPkgs = (import nixpkgs { inherit system; });
+          originPkgs = import nixpkgs { inherit system; };
         in
         originPkgs.applyPatches {
           name = "nixpkgs-patched";
@@ -106,7 +106,7 @@
             username
             rootUser
           ];
-          users.users.${username} = (
+          users.users.${username} =
             if isLinux then
               {
                 home = homePath;
@@ -123,8 +123,7 @@
             else
               {
                 home = homePath;
-              }
-          );
+              };
         };
 
       mkNixosConfiguration =

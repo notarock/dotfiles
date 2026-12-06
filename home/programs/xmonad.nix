@@ -8,7 +8,7 @@
 let
   inherit (pkgs.stdenv.hostPlatform) isLinux;
 in
-(lib.mkIf isLinux {
+lib.mkIf isLinux {
 
   xdg.configFile."xmonad" = {
     source = ../configs/xmonad;
@@ -70,4 +70,4 @@ in
     enableContribAndExtras = true;
     # config = lib.mkDefault /home/.xmonad/xmonad.hs;
   };
-})
+}

@@ -10,7 +10,7 @@ with lib;
 
 let
   cfg = config.services.xserver.windowManager;
-  stumpwm-wrapper = (pkgs.callPackage ../pkgs/stumpwm-wrapper.nix { });
+  stumpwm-wrapper = pkgs.callPackage ../pkgs/stumpwm-wrapper.nix { };
 
 in
 {

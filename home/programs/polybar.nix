@@ -10,10 +10,10 @@
 let
   inherit (pkgs.stdenv.hostPlatform) isLinux;
 in
-(lib.mkIf isLinux {
+lib.mkIf isLinux {
   services.polybar = {
     enable = false;
-    package = (
+    package =
       (pkgs.polybar.overrideAttrs (old: {
         version = "3.6.2";
         buildInputs = old.buildInputs ++ (with pkgs; [ libuv ]);
@@ -26,8 +26,7 @@ in
         };
         cmakeFlags = [ "-DBUILD_CONFIG=no" ];
       })).override
-        { }
-    );
+        { };
     config = {
       "settings" = {
         # throttle-ms = 50;
@@ -319,4 +318,4 @@ in
       echo "|$output"
     '';
   };
-})
+}

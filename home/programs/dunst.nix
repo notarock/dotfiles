@@ -8,7 +8,7 @@
 let
   inherit (pkgs.stdenv.hostPlatform) isLinux;
 in
-(lib.mkIf isLinux {
+lib.mkIf isLinux {
   services.dunst = {
     enable = true;
     settings = {
@@ -77,4 +77,4 @@ in
       size = "128x128";
     };
   };
-})
+}

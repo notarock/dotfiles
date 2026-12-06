@@ -23,7 +23,7 @@ let
     '';
   };
 in
-(lib.mkIf isLinux {
+lib.mkIf isLinux {
 
   gtk = {
     enable = true;
@@ -52,4 +52,4 @@ in
       size = 48;
     };
   };
-})
+}
