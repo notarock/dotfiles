@@ -10,6 +10,28 @@
       small_model = "openai/gpt-6-luna";
       share = "disabled";
 
+      providers.unsloth = {
+        name = "Unsloth Studio (desktop)";
+        package = "@opencode/ai/providers/openai-compatible";
+        settings = {
+          baseURL = "http://192.168.28.11:8888/v1";
+          apiKey = "{file:~/.local/share/opencode/unsloth-api-key}";
+        };
+        models."qwen4-35b-a3b" = {
+          modelID = "unsloth/Qwen4-35B-A3B-GGUF";
+          name = "Qwen4 35B A3B (Unsloth)";
+          capabilities = {
+            tools = true;
+            input = [ "text" ];
+            output = [ "text" ];
+          };
+          limit = {
+            context = 73472;
+            output = 8192;
+          };
+        };
+      };
+
       plugin = [
         "@dietrichgebert/ponytail@4.10.0"
         "@mohak34/opencode-notifier@0.3.0"
