@@ -10,6 +10,20 @@
       small_model = "openai/gpt-6-luna";
       share = "disabled";
 
+      provider.lmstudio = {
+        npm = "@ai-sdk/openai-compatible";
+        name = "LM Studio (local)";
+        options.baseURL = "http://192.168.2.89:1234/v1";
+        models."qwen/qwen4-35b-a3b" = {
+          name = "Qwen4 35B A3B";
+          tool_call = true;
+        };
+        models."qwen/qwen3.8-27b" = {
+          name = "Qwen3.8 27B";
+          tool_call = true;
+        };
+      };
+
       providers.unsloth = {
         name = "Unsloth Studio (desktop)";
         package = "@opencode/ai/providers/openai-compatible";
